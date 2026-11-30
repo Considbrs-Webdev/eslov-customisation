@@ -164,6 +164,149 @@ class ModNavigationFields
                     ],
                 ],
             ],
+            'mod_navigation_rekai' => [
+                'key' => 'field_mod_navigation_rekai',
+                'label' => __('Add Rek.ai recommendations', 'eslov-customisation'),
+                'name' => 'mod_navigation_rekai',
+                'type' => 'true_false',
+                'instructions' => __(
+                    'Shown as extra buttons after the links from the source above.',
+                    'eslov-customisation',
+                ),
+                'default_value' => 0,
+                'ui' => 1,
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_mod_navigation_format',
+                            'operator' => '==',
+                            'value' => 'buttons',
+                        ],
+                    ],
+                ],
+            ],
+            'mod_navigation_rekai_count' => [
+                'key' => 'field_mod_navigation_rekai_count',
+                'label' => __('Number of recommendations', 'eslov-customisation'),
+                'name' => 'mod_navigation_rekai_count',
+                'type' => 'number',
+                'default_value' => 6,
+                'min' => 1,
+                'max' => 10,
+                'step' => 1,
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_mod_navigation_format',
+                            'operator' => '==',
+                            'value' => 'buttons',
+                        ],
+                        [
+                            'field' => 'field_mod_navigation_rekai',
+                            'operator' => '==',
+                            'value' => '1',
+                        ],
+                    ],
+                ],
+            ],
+            'mod_navigation_rekai_filter' => [
+                'key' => 'field_mod_navigation_rekai_filter',
+                'label' => __('Recommend pages from', 'eslov-customisation'),
+                'name' => 'mod_navigation_rekai_filter',
+                'type' => 'radio',
+                'instructions' => __(
+                    'This section follows the current page. Chosen branches use the pages you select. The whole site has no path filter.',
+                    'eslov-customisation',
+                ),
+                'choices' => [
+                    'section' => __('This section', 'eslov-customisation'),
+                    'branches' => __('Chosen branches', 'eslov-customisation'),
+                    'site' => __('The whole site', 'eslov-customisation'),
+                ],
+                'default_value' => 'section',
+                'return_format' => 'value',
+                'layout' => 'vertical',
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_mod_navigation_format',
+                            'operator' => '==',
+                            'value' => 'buttons',
+                        ],
+                        [
+                            'field' => 'field_mod_navigation_rekai',
+                            'operator' => '==',
+                            'value' => '1',
+                        ],
+                    ],
+                ],
+            ],
+            'mod_navigation_rekai_root_level' => [
+                'key' => 'field_mod_navigation_rekai_root_level',
+                'label' => __('URL level', 'eslov-customisation'),
+                'name' => 'mod_navigation_rekai_root_level',
+                'type' => 'number',
+                'instructions' => __(
+                    '1 is the first segment of the URL path, same as Rek.ai rootpathlevel.',
+                    'eslov-customisation',
+                ),
+                'default_value' => 1,
+                'min' => 1,
+                'max' => 6,
+                'step' => 1,
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_mod_navigation_format',
+                            'operator' => '==',
+                            'value' => 'buttons',
+                        ],
+                        [
+                            'field' => 'field_mod_navigation_rekai',
+                            'operator' => '==',
+                            'value' => '1',
+                        ],
+                        [
+                            'field' => 'field_mod_navigation_rekai_filter',
+                            'operator' => '==',
+                            'value' => 'section',
+                        ],
+                    ],
+                ],
+            ],
+            'mod_navigation_rekai_branches' => [
+                'key' => 'field_mod_navigation_rekai_branches',
+                'label' => __('Branches', 'eslov-customisation'),
+                'name' => 'mod_navigation_rekai_branches',
+                'type' => 'post_object',
+                'instructions' => __(
+                    'Only pages under the selected pages are recommended.',
+                    'eslov-customisation',
+                ),
+                'post_type' => ['page'],
+                'multiple' => 1,
+                'return_format' => 'id',
+                'ui' => 1,
+                'conditional_logic' => [
+                    [
+                        [
+                            'field' => 'field_mod_navigation_format',
+                            'operator' => '==',
+                            'value' => 'buttons',
+                        ],
+                        [
+                            'field' => 'field_mod_navigation_rekai',
+                            'operator' => '==',
+                            'value' => '1',
+                        ],
+                        [
+                            'field' => 'field_mod_navigation_rekai_filter',
+                            'operator' => '==',
+                            'value' => 'branches',
+                        ],
+                    ],
+                ],
+            ],
             'mod_navigation_show_if_empty' => [
                 'key' => 'field_mod_navigation_show_if_empty',
                 'label' => __('Display this module even when there are no items', 'eslov-customisation'),

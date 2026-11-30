@@ -1,6 +1,10 @@
-@if (!empty($items) || empty($hideIfEmpty))
-<div class="mod-navigation mod-navigation--{{ $format ?? 'cards' }}">
+@if (!empty($items) || empty($hideIfEmpty) || !empty($rekaiNotice))
+<div class="mod-navigation mod-navigation--{{ $format ?? 'cards' }}"@if (!empty($rekaiRootId)) id="{{ $rekaiRootId }}"@endif>
     @include('navigation.partials.module-title')
+
+    @if (!empty($rekaiNotice))
+        <p class="mod-navigation__rekai-notice u-margin__bottom--2">{{ $rekaiNotice }}</p>
+    @endif
 
     @switch($format ?? '')
         @case('list')

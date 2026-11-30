@@ -369,3 +369,63 @@ msgstr ""
 #: source/php/Customisations/RevisionNotificationRecipients.php
 msgid "If nobody is selected, all administrators and editors are notified."
 msgstr ""
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Add Rek.ai recommendations"
+msgstr ""
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Shown as extra buttons after the links from the source above."
+msgstr ""
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Number of recommendations"
+msgstr ""
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Recommend pages from"
+msgstr ""
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "This section follows the current page. Chosen branches use the pages you select. The whole site has no path filter."
+msgstr ""
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Chosen branches"
+msgstr ""
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "The whole site"
+msgstr ""
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Branches"
+msgstr ""
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Only pages under the selected pages are recommended."
+msgstr ""
+
+#: source/php/AcfFields/RekAiCredentialsFields.php
+msgid "Rek.ai server recommendations"
+msgstr ""
+
+#: source/php/AcfFields/RekAiCredentialsFields.php
+msgid "Project ID"
+msgstr ""
+
+#: source/php/AcfFields/RekAiCredentialsFields.php
+msgid "Numeric project id from the Rek.ai dashboard, under Settings."
+msgstr ""
+
+#: source/php/AcfFields/RekAiCredentialsFields.php
+msgid "Secret key"
+msgstr ""
+
+#: source/php/AcfFields/RekAiCredentialsFields.php
+msgid "Secret key from the Rek.ai dashboard. Used on the server only."
+msgstr ""
+
+#: source/php/Modules/Navigation/Navigation.php
+msgid "Rek.ai is not ready on this site. Recommendations stay hidden for visitors."
+msgstr ""

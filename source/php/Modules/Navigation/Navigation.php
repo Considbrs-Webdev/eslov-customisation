@@ -74,6 +74,38 @@ class Navigation extends \Modularity\Module
 
         $resolver = new ItemResolver($this->ID, $this->slug);
         $data['items'] = $resolver->resolve(fn (string $field) => $this->getModuleField($field));
+        $data['rekaiNotice'] = '';
+        $data['rekaiRootId'] = '';
+        $data['hasRekaiItems'] = false;
+
+        $format = (string) ($data['format'] ?? '');
+        $rekaiRequested = $format === 'buttons' && filter_var($data['rekai'] ?? false, FILTER_VALIDATE_BOOLEAN);
+
+        if ($rekaiRequested) {
+            $recommendations = new RekAiRecommendations();
+            if (!$recommendations->isReady()) {
+                if (is_user_logged_in() && current_user_can('edit_posts')) {
+                    $data['rekaiNotice'] = __(
+                        'Rek.ai is not ready on this site. Recommendations stay hidden for visitors.',
+                        'eslov-customisation',
+                    );
+                }
+            } else {
+                $extra = $recommendations->forModule((int) $this->ID, $data['items'], [
+                    'count' => $data['rekai_count'] ?? null,
+                    'filter' => $data['rekai_filter'] ?? 'section',
+                    'level' => $data['rekai_root_level'] ?? 1,
+                    'branches' => $data['rekai_branches'] ?? [],
+                ]);
+                if ($extra !== []) {
+                    $data['items'] = array_merge($data['items'], $extra);
+                    $data['hasRekaiItems'] = true;
+                    $data['rekaiRootId'] = function_exists('wp_unique_id')
+                        ? wp_unique_id('mod-navigation-')
+                        : uniqid('mod-navigation-');
+                }
+            }
+        }
 
         $showIfEmpty = !empty($data['show_if_empty']);
         $data['hideIfEmpty'] = apply_filters(

@@ -372,3 +372,63 @@ msgstr "Få ett e-postmeddelande när en revision skickas in för granskning"
 #: source/php/Customisations/RevisionNotificationRecipients.php
 msgid "If nobody is selected, all administrators and editors are notified."
 msgstr "Om ingen är vald får alla administratörer och redaktörer ett e-postmeddelande."
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Add Rek.ai recommendations"
+msgstr "Lägg till Rek.ai-rekommendationer"
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Shown as extra buttons after the links from the source above."
+msgstr "Visas som extra knappar efter länkarna från källan ovan."
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Number of recommendations"
+msgstr "Antal rekommendationer"
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Recommend pages from"
+msgstr "Rekommendera sidor från"
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "This section follows the current page. Chosen branches use the pages you select. The whole site has no path filter."
+msgstr "Det här avsnittet följer den aktuella sidan. Valda grenar använder sidorna du väljer. Hela webbplatsen har inget adressfilter."
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Chosen branches"
+msgstr "Valda grenar"
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "The whole site"
+msgstr "Hela webbplatsen"
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Branches"
+msgstr "Grenar"
+
+#: source/php/AcfFields/ModNavigationFields.php
+msgid "Only pages under the selected pages are recommended."
+msgstr "Bara sidor under de valda sidorna rekommenderas."
+
+#: source/php/AcfFields/RekAiCredentialsFields.php
+msgid "Rek.ai server recommendations"
+msgstr "Rek.ai-rekommendationer på servern"
+
+#: source/php/AcfFields/RekAiCredentialsFields.php
+msgid "Project ID"
+msgstr "Projekt-ID"
+
+#: source/php/AcfFields/RekAiCredentialsFields.php
+msgid "Numeric project id from the Rek.ai dashboard, under Settings."
+msgstr "Numeriskt projekt-id från Rek.ai:s kontrollpanel, under Inställningar."
+
+#: source/php/AcfFields/RekAiCredentialsFields.php
+msgid "Secret key"
+msgstr "Hemlig nyckel"
+
+#: source/php/AcfFields/RekAiCredentialsFields.php
+msgid "Secret key from the Rek.ai dashboard. Used on the server only."
+msgstr "Hemlig nyckel från Rek.ai:s kontrollpanel. Används bara på servern."
+
+#: source/php/Modules/Navigation/Navigation.php
+msgid "Rek.ai is not ready on this site. Recommendations stay hidden for visitors."
+msgstr "Rek.ai är inte redo på den här webbplatsen. Rekommendationer visas inte för besökare."
