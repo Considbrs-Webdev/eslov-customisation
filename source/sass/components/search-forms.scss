@@ -75,5 +75,35 @@ $search-radius: var(
 }
 
 .eslov-search-tips:not([hidden]) {
-    margin-block: 1rem;
+    margin-block: 0.5rem 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-m, 0.5rem);
+    background: color-mix(in srgb, var(--color-primary, currentColor) 15%, white);
+}
+
+.eslov-search-tips .rek-prediction__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.eslov-search-tips .rek-prediction__item {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.eslov-search-tips .rek-prediction__item::marker {
+    content: '';
+}
+
+.eslov-search-tips .rek-prediction__link {
+    color: var(--color-text, inherit);
+    font-size: var(--font-size-md, 1rem);
+    line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 }

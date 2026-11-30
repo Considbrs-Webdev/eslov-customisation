@@ -6,11 +6,72 @@
  */
 
 let callbackInstalled = false;
+let requestGeneration = 0;
+let requestBusy = false;
+let queuedTerm = '';
 
 /**
- * Rek.ai calls the global rekPredictionDone(data, element) after it fills a
- * .rek-prediction node. It does not dispatch an event.
+ * @param {unknown} url
+ * @returns {string}
+ */
+function predictionHref(url) {
+    if (typeof url !== 'string' || url.trim() === '') {
+        return '';
+    }
+
+    try {
+        const parsed = new URL(url, window.location.origin);
+
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+            return '';
+        }
+
+        return parsed.href;
+    } catch {
+        return '';
+    }
+}
+
+/**
+ * Rek.ai appends into an existing list. Draw the current response instead.
  *
+ * @param {HTMLElement} tipsEl
+ * @param {unknown[]} predictions
+ * @returns {number}
+ */
+function renderPredictions(tipsEl, predictions) {
+    const list = document.createElement('ul');
+    list.className = 'rek-prediction__list';
+
+    for (const item of predictions) {
+        if (!item || typeof item !== 'object') {
+            continue;
+        }
+
+        const title = 'title' in item && typeof item.title === 'string' ? item.title.trim() : '';
+        const href = predictionHref('url' in item ? item.url : '');
+
+        if (title === '' || href === '') {
+            continue;
+        }
+
+        const link = document.createElement('a');
+        link.className = 'rek-prediction__link';
+        link.href = href;
+        link.textContent = title;
+
+        const row = document.createElement('li');
+        row.className = 'rek-prediction__item';
+        row.append(link);
+        list.append(row);
+    }
+
+    tipsEl.replaceChildren(list);
+
+    return list.childElementCount;
+}
+
+/**
  * @param {unknown} data
  * @param {unknown} element
  */
@@ -25,12 +86,24 @@ function onRekaiPredictionDone(data, element) {
         return;
     }
 
+    const generation = Number(element.getAttribute('data-eslov-rekai-generation'));
+
+    if (!Number.isFinite(generation) || generation !== requestGeneration) {
+        return;
+    }
+
     const term = (element.getAttribute('data-term') ?? '').trim();
     const predictions = data && typeof data === 'object' && Array.isArray(data.predictions)
         ? data.predictions
         : [];
+    const count = term === '' ? 0 : renderPredictions(element, predictions);
 
-    wrapper.hidden = term === '' || predictions.length === 0;
+    if (count === 0) {
+        element.replaceChildren();
+    }
+
+    wrapper.hidden = count === 0;
+    finishRequest(generation);
 }
 
 function installPredictionCallback() {
@@ -51,6 +124,76 @@ function installPredictionCallback() {
 }
 
 /**
+ * @param {number} generation
+ */
+function finishRequest(generation) {
+    if (generation !== requestGeneration || !requestBusy) {
+        return;
+    }
+
+    requestBusy = false;
+
+    const tipsEl = document.getElementById('searchtips');
+    const currentTerm = tipsEl?.getAttribute('data-term') ?? '';
+
+    if (queuedTerm !== currentTerm) {
+        runQueuedTerm();
+    }
+}
+
+function runQueuedTerm() {
+    const wrapper = document.querySelector('[data-eslov-rekai-tips]');
+    const tipsEl = document.getElementById('searchtips');
+
+    if (!(wrapper instanceof HTMLElement) || !(tipsEl instanceof HTMLElement) || !window.__rekai?.checkAndCreatePredictions) {
+        return;
+    }
+
+    if (requestBusy) {
+        return;
+    }
+
+    const term = queuedTerm.trim();
+
+    if (term === '') {
+        wrapper.hidden = true;
+        tipsEl.replaceChildren();
+        tipsEl.removeAttribute('data-term');
+        tipsEl.removeAttribute('data-eslov-rekai-generation');
+        return;
+    }
+
+    requestBusy = true;
+    const generation = ++requestGeneration;
+    tipsEl.setAttribute('data-eslov-rekai-generation', String(generation));
+    tipsEl.setAttribute('data-term', term);
+    tipsEl.replaceChildren();
+    wrapper.hidden = true;
+
+    window.setTimeout(() => {
+        if (generation !== requestGeneration || !requestBusy) {
+            return;
+        }
+
+        requestGeneration += 1;
+        requestBusy = false;
+
+        const currentTerm = tipsEl.getAttribute('data-term') ?? '';
+
+        if (queuedTerm !== currentTerm) {
+            runQueuedTerm();
+        }
+    }, 8000);
+
+    try {
+        window.__rekai.checkAndCreatePredictions(window.__rekai.customer);
+    } catch {
+        requestBusy = false;
+        wrapper.hidden = true;
+    }
+}
+
+/**
  * @param {string} rawQuery
  */
 function syncRekaiTips(rawQuery) {
@@ -61,23 +204,8 @@ function syncRekaiTips(rawQuery) {
         return;
     }
 
-    const term = String(rawQuery ?? '').trim();
-
-    if (!term) {
-        wrapper.hidden = true;
-        tipsEl.innerHTML = '';
-        tipsEl.removeAttribute('data-term');
-        return;
-    }
-
-    tipsEl.setAttribute('data-term', term);
-    wrapper.hidden = true;
-
-    try {
-        window.__rekai.checkAndCreatePredictions(window.__rekai.customer);
-    } catch {
-        wrapper.hidden = true;
-    }
+    queuedTerm = String(rawQuery ?? '').trim();
+    runQueuedTerm();
 }
 
 function bindSearchUpdates() {
