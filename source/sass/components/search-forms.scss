@@ -76,14 +76,14 @@ $search-radius: var(
 
 .eslov-search-tips:not([hidden]) {
     margin-block: 0.9rem 1.15rem;
-    padding: 1.05rem 1.2rem 0.85rem;
+    padding: 1.05rem 2rem 0.85rem;
     border-radius: var(--radius-m, 0.5rem);
     container-type: inline-size;
     background: linear-gradient(
-        168deg,
-        color-mix(in srgb, var(--color-primary, #5b2c82) 30%, white) 0%,
-        color-mix(in srgb, var(--color-primary, #5b2c82) 18%, #e7eef6) 48%,
-        color-mix(in srgb, var(--color-primary, #5b2c82) 15%, white) 100%
+        to bottom right,
+        color-mix(in srgb, var(--color-primary, #5b2c82) 15%, white) 0%,
+        color-mix(in srgb, var(--color-primary, #5b2c82) 18%, #e7eef6) 52%,
+        color-mix(in srgb, var(--color-primary, #5b2c82) 30%, white) 100%
     );
     animation: eslov-search-tips-in 280ms ease-out;
 }
@@ -138,7 +138,7 @@ $search-radius: var(
     display: block;
     flex: 1;
     min-width: 0;
-    padding: 0.35rem 0.15rem;
+    padding-block: 0.35rem;
     color: var(--color-text, #1a1a1a);
     font-size: 1rem;
     font-weight: 500;
@@ -158,8 +158,17 @@ $search-radius: var(
     }
 }
 
+.eslov-search-tips__section-label {
+    margin: 0 0 0.35rem;
+    color: var(--color-text, #1a1a1a);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+}
+
 .eslov-search-tips__pages:not([hidden]) + .eslov-search-tips__questions:not([hidden]) {
-    margin-top: 0.95rem;
+    margin-top: 0.45rem;
 }
 
 .eslov-search-tips__pages:not([hidden]) ~ .eslov-search-tips__questions .eslov-search-tips__mark {
@@ -170,12 +179,7 @@ $search-radius: var(
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    margin: 0 0 0.2rem;
-    color: var(--color-text, #1a1a1a);
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
+    margin-bottom: 0.2rem;
 }
 
 .eslov-search-tips__pages[hidden] ~ .eslov-search-tips__questions .eslov-search-tips__questions-label {
@@ -194,6 +198,10 @@ $search-radius: var(
     padding: 0;
 }
 
+.eslov-search-tips__question-item + .eslov-search-tips__question-item {
+    border-top: 1px solid color-mix(in srgb, var(--color-primary, #5b2c82) 32%, transparent);
+}
+
 .eslov-search-tips__question {
     display: flex;
     align-items: flex-start;
@@ -201,7 +209,8 @@ $search-radius: var(
     gap: 0.75rem;
     width: 100%;
     margin: 0;
-    padding: 0.4rem 0.15rem;
+    padding-block: 0.4rem;
+    padding-inline: 0;
     border: 0;
     border-radius: 0.35rem;
     background: transparent;
@@ -241,7 +250,7 @@ $search-radius: var(
 }
 
 .eslov-search-tips__answer {
-    padding: 0 1.75rem 0.55rem 0.15rem;
+    padding: 0 0 0.55rem;
 
     p {
         max-width: 65ch;

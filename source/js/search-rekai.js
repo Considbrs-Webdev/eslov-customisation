@@ -154,7 +154,7 @@ function isQuestionPayload(predictions) {
 function renderPredictions(tipsEl, predictions) {
     const list = document.createElement('ul');
     list.className = 'rek-prediction__list';
-    list.setAttribute('aria-labelledby', 'eslov-rekai-tips-label');
+    list.setAttribute('aria-labelledby', 'eslov-rekai-pages-label');
 
     for (const item of predictions) {
         if (list.childElementCount >= SUGGESTION_LIMIT) {
