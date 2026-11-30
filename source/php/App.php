@@ -63,6 +63,7 @@ class App
             Customisations\SectionModuleGap::class,
             Customisations\RemoveAccessibilityPrintItem::class,
             Customisations\Search::class,
+            Customisations\SearchRekaiTips::class,
             Customisations\SearchEventNextDate::class,
             Customisations\ExcludePastEventsFromSearch::class,
             // Reviewed at the source event site; retain these handlers for possible reuse.

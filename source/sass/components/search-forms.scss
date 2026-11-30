@@ -73,3 +73,7 @@ $search-radius: var(
     border-bottom-right-radius: $search-radius !important;
     corner-shape: round !important;
 }
+
+.eslov-search-tips:not([hidden]) {
+    margin-block: 1rem;
+}
