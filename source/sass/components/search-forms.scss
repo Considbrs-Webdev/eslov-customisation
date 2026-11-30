@@ -122,6 +122,16 @@ $search-radius: var(
     }
 }
 
+@media (max-width: 47.99em) {
+    .eslov-search-tips:not([hidden]) {
+        padding-inline: 1rem;
+    }
+
+    .eslov-search-tips .rek-prediction__item:nth-child(n + 5) {
+        display: none;
+    }
+}
+
 .eslov-search-tips .rek-prediction__item {
     list-style: none;
     display: flex;
