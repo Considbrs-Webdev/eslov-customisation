@@ -68,6 +68,7 @@ class App
             Customisations\SearchRekaiTips::class,
             Customisations\SearchEventNextDate::class,
             Customisations\ExcludePastEventsFromSearch::class,
+            Customisations\ExcludeUploadMimeTypes::class,
             // Reviewed at the source event site; retain these handlers for possible reuse.
             // Customisations\ExternalContent\SubsiteImportReview::class,
             // Customisations\ExternalContent\SubsiteImportReviewList::class,
