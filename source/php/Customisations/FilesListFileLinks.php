@@ -7,6 +7,8 @@ namespace EslovCustomisation\Customisations;
  *
  * Municipio FilesList::formatBytes() returns "0 B" unless the byte count is a
  * float. ACF stores an integer, including the size kept in attachment metadata.
+ * A file that is only served through the uploads proxy has no local path and no
+ * stored size, so the length is read from the response and kept on the attachment.
  * The theme file partial also renders each title as an h2.
  */
 class FilesListFileLinks
@@ -88,13 +90,45 @@ class FilesListFileLinks
         }
 
         $path = get_attached_file($id);
-        if (!is_string($path) || !is_file($path)) {
+        if (is_string($path) && is_file($path)) {
+            $bytes = filesize($path);
+            if ($bytes !== false && (int) $bytes > 0) {
+                return (int) $bytes;
+            }
+        }
+
+        $bytes = $this->remoteContentLength($url);
+        if ($bytes > 0 && is_array($metadata)) {
+            $metadata['filesize'] = $bytes;
+            wp_update_attachment_metadata($id, $metadata);
+        }
+
+        return $bytes;
+    }
+
+    /**
+     * Byte length of a file that is served but not present on the local disk.
+     */
+    private function remoteContentLength(string $url): int
+    {
+        if (preg_match('#^https?://#i', $url) !== 1) {
             return 0;
         }
 
-        $bytes = filesize($path);
+        $response = wp_remote_head($url, [
+            'timeout' => 3,
+            'redirection' => 3,
+        ]);
+        if (is_wp_error($response) || (int) wp_remote_retrieve_response_code($response) !== 200) {
+            return 0;
+        }
 
-        return $bytes === false ? 0 : (int) $bytes;
+        $length = wp_remote_retrieve_header($response, 'content-length');
+        if (!is_numeric($length)) {
+            return 0;
+        }
+
+        return max(0, (int) $length);
     }
 
     private function attachmentId(string $url): int
