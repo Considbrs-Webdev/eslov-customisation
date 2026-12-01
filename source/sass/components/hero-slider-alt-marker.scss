@@ -1,0 +1,29 @@
+/**
+ * ESLOV-SHIM-REMOVE-WHEN: helsingborg-stad/municipio >= 7.70.2
+ *
+ * Detect the installed version in composer.lock: package name
+ * helsingborg-stad/municipio. Remove this shim when version_compare of that
+ * version is >= 7.70.2. The theme style.css Version 1.0 is not the package
+ * version.
+ *
+ * Delete this entire file, and the @use line in
+ * wp-content/plugins/eslov-customisation/source/sass/site-overrides.scss.
+ * Do not edit the Municipio theme.
+ *
+ * Safe to remove because 7.70.2 (helsingborg-stad/Municipio#2334, released
+ * 2026-10-22) removed the position: relative rule that made the cover image
+ * height resolve to 0. The [!] marker is drawn separately upstream.
+ *
+ * On 7.67.21, hero cover photos are position: absolute with height: 100%. The
+ * editor missing-alt marker
+ * (body.user-can-upload_files .c-image__image-wrapper[data-a11y-marker][data-tooltip-initialized])
+ * sets that wrapper to position: relative. The wrapper has no height of its
+ * own, so it becomes the containing block and the photo's height resolves to 0.
+ *
+ * Stretch the marked wrapper to the cover figure. The [!] badge stays centered
+ * on the photo because its ::after is positioned against this wrapper.
+ */
+body.user-can-upload_files .c-slider--hero .c-image--cover .c-image__image-wrapper[data-a11y-marker][data-tooltip-initialized] {
+  position: absolute;
+  inset: 0;
+}

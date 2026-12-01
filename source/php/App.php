@@ -36,6 +36,7 @@ class App
             Customisations\NestedModularityShortcodes::class,
             Customisations\FilteredContentEmptyParagraphs::class,
             Customisations\ManualInputLinkNormalize::class,
+            Customisations\FilesListFileLinks::class,
             Customisations\CustomerFeedback::class,
             Admin\CustomerFeedbackSettings::class,
             AcfFields\BrandPaletteFields::class,

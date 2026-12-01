@@ -16,6 +16,9 @@
 @use 'components/table';
 @use 'components/drawer-nav';
 @use 'components/pagination';
+@use 'components/files-list';
+// ESLOV-SHIM-REMOVE-WHEN: helsingborg-stad/municipio >= 7.70.2 — delete this line and hero-slider-alt-marker.scss when helsingborg-stad/municipio >= 7.70.2
+@use 'components/hero-slider-alt-marker';
 
 .t-searchform .c-group.c-group--horizontal {
   width: 100%;
