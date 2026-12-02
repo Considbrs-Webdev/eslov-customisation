@@ -66,6 +66,7 @@ class App
             Customisations\RemoveAccessibilityPrintItem::class,
             Customisations\Search::class,
             Customisations\SearchRekaiTips::class,
+            Customisations\QuickSearchRekaiQuestions::class,
             Customisations\SearchEventNextDate::class,
             Customisations\ExcludePastEventsFromSearch::class,
             Customisations\ExcludeUploadMimeTypes::class,
