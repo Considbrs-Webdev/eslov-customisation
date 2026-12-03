@@ -47,6 +47,7 @@ class App
             Customisations\HideInternalCategoriesFromPublicForm::class,
             Customisations\EventFormNoPastDates::class,
             AcfFields\ModNavigationFields::class,
+            Customisations\RecommendRekAiFields::class,
             AcfFields\RekAiCredentialsFields::class,
             AcfFields\ModQuestionsFields::class,
             AcfFields\ModPostsFilteringFields::class,
