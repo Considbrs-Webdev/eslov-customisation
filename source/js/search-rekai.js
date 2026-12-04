@@ -593,7 +593,16 @@ function syncRekaiTips(rawQuery) {
         return;
     }
 
-    queuedTerm = String(rawQuery ?? '').trim();
+    const term = String(rawQuery ?? '').trim();
+    const currentTerm = (tipsEl.getAttribute('data-term') ?? '').trim();
+
+    // Leaving the field commits the same search again. Keep the box as it is.
+    if (term === currentTerm) {
+        queuedTerm = term;
+        return;
+    }
+
+    queuedTerm = term;
     runQueuedTerm();
 }
 
