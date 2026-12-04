@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 echo "=== @upstream-shim in source ==="
-if rg -n '@upstream-shim' source/ --glob '*.php' --glob '*.scss' 2>/dev/null; then
+if rg -n '@upstream-shim' source/ --glob '*.php' --glob '*.scss' --glob '*.css' 2>/dev/null; then
   :
 else
   echo "(none)"
@@ -18,7 +18,7 @@ echo "$REG_IDS"
 
 echo ""
 echo "=== In code but not in registry table (manual check) ==="
-CODE_IDS=$(rg -o '@upstream-shim id=[a-z0-9-]+' source/ --glob '*.php' 2>/dev/null | sed 's/.*id=//' | sort -u || true)
+CODE_IDS=$(rg -o '@upstream-shim id=[a-z0-9-]+' source/ --glob '*.php' --glob '*.scss' 2>/dev/null | sed 's/.*id=//' | sort -u || true)
 comm -23 <(echo "$CODE_IDS" | grep -v '^$' || true) <(echo "$REG_IDS" | grep -v '^$' || true) || true
 
 echo ""
