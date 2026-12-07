@@ -66,6 +66,7 @@ class App
             Customisations\SectionModuleGap::class,
             Customisations\RemoveAccessibilityPrintItem::class,
             Customisations\Search::class,
+            Customisations\SearchHitComponentStyles::class,
             Customisations\SearchRekaiTips::class,
             Customisations\QuickSearchRekaiQuestions::class,
             Customisations\SearchEventNextDate::class,
