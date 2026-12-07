@@ -5,10 +5,29 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.6.0] - 2026-12-07
+
+### Added
+
+- Rek.ai search tips show in the Typesense search slot. The area stays hidden until Rek.ai returns predictions.
+- Approved Rek.ai questions show in the quick search dropdown, and inside the search suggestion box under a short list of page links.
+- Navigation modules in the buttons format can show Rek.ai recommendations as extra buttons. Editorial links stay in place. Recommendations can be limited to a section, chosen branches, or the whole site.
+
+### Changed
+
+- Rek.ai search suggestions replace the previous list instead of being appended, and the list is styled as a tinted card.
+- Search suggestions line up with the result list: page links are labelled Sidor, questions sit below a divider, and both groups use the same inset and spacing as the hits.
+- Search suggestions stay shorter on a phone, and they stay still when the field loses focus instead of flashing.
+
+### Fixed
+
+- Hero slider photos stay visible for logged-in editors. The missing-alt marker was collapsing the image to zero height.
+- File lists show the size of files stored off the local disk, instead of 0 B.
+- The Recommend module shows its Rek.ai source fields again until Municipio ships the upstream fix.
 
 ### Removed
 
+- Word and PowerPoint are no longer offered in the media library upload list.
 - Modularity upgrade no longer preloads a copy of `AcfModuleMigrationHandler`. The theme already casts migrator results to bool.
 - Accordion focus ring override. The styleguide draws an inset outline on the item summary, and that ring stays visible.
 
