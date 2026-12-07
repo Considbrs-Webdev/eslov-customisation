@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2026-12-07
+
+### Fixed
+
+- Search hit cards are styled on every sub-site. The hit markup lives in a template element, so the card and group styles were skipped unless some other card was already on the page.
+
 ## [1.6.0] - 2026-12-07
 
 ### Added
