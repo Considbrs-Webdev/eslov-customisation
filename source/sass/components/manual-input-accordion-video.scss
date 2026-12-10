@@ -1,0 +1,27 @@
+// wp_video_shortcode prints the file's pixel width as an inline style.
+// In a manual-input accordion that width becomes the row's minimum size,
+// so the row grows past the column and the text is clipped.
+// The video's width and height attributes keep the aspect ratio when
+// height is auto.
+.modularity-mod-manualinput .c-accordion__item {
+  max-width: 100%;
+  min-width: 0;
+
+  .c-accordion__item__content {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .wp-video {
+    width: 100% !important;
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  video.wp-video-shortcode {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    height: auto !important;
+  }
+}
