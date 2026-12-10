@@ -27,6 +27,7 @@ class App
             Customisations\Smtp::class,
             Customisations\RevisionNotificationRecipients::class,
             Customisations\SiteStyles::class,
+            Customisations\BaseFontSizeOption::class,
             Customisations\SiteScripts::class,
             Customisations\ImageContainerQueries::class,
             Customisations\BrandedBorder::class,
