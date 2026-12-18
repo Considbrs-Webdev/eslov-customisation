@@ -66,6 +66,9 @@ class App
             Customisations\SectionModuleWysiwyg::class,
             Customisations\SectionModuleGap::class,
             Customisations\RemoveAccessibilityPrintItem::class,
+            Customisations\PublicHtmlCache::class,
+            // REMOVE-AFTER: 2027-01-18. See ComponentStylesheetCacheBust.
+            Customisations\ComponentStylesheetCacheBust::class,
             Customisations\Search::class,
             Customisations\SearchHitComponentStyles::class,
             Customisations\SearchRekaiTips::class,
