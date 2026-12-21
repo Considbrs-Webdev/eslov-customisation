@@ -17,6 +17,10 @@
   .site-wrapper {
     background-color: var(--color-background, var(--color-default, #f5f5f5));
   }
+
+  .c-header {
+    --c-header--content-max-width: min(100%, var(--c-header--container-max-width));
+  }
 }
 
 .branded-border__custom {
