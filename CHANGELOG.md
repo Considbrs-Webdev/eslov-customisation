@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.2] - 2026-12-21
+
+### Fixed
+
+- The header menu button stays inside the striped site border on smaller screens. The header row was as wide as the viewport, so it ignored the padding that draws the border.
+
 ## [1.7.1] - 2026-12-18
 
 ### Fixed
