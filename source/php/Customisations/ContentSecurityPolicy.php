@@ -3,7 +3,7 @@
 namespace EslovCustomisation\Customisations;
 
 /**
- * Shared CSP sources for Mediaflow and Font Awesome on every site using this plugin.
+ * Shared CSP sources for Mediaflow, Font Awesome and inline icons on every site using this plugin.
  */
 class ContentSecurityPolicy
 {
@@ -13,7 +13,8 @@ class ContentSecurityPolicy
         'script-src' => ['mfstatic.com'],
         'style-src' => ['mfstatic.com'],
         'object-src' => ['mfstatic.com'],
-        'connect-src' => ['mfstatic.com', 'https://*.fontawesome.com', 'https://*.mediaflow.com'],
+        // Web Awesome fetches its built-in icons (select chevron, clear button) from data: URIs.
+        'connect-src' => ['mfstatic.com', 'https://*.fontawesome.com', 'https://*.mediaflow.com', 'data:'],
     ];
 
     public function __construct()
